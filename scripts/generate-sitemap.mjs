@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
-const siteUrl = (process.env.SITE_URL || 'https://tiancai-nvyou.2732837934az.workers.dev').replace(/\/$/, '')
+const siteUrl = (process.env.SITE_URL || 'https://tiancai-nvyou-book.pages.dev').replace(/\/$/, '')
 const catalogSource = readFileSync(resolve(root, 'docs/book/catalog.generated.ts'), 'utf8')
 const serializedCatalog = catalogSource.replace(/^\/\/[^\n]*\n/, '').replace(/^.*?=\s*/, '').replace(/\s*;\s*$/, '')
 const chapters = JSON.parse(serializedCatalog)
