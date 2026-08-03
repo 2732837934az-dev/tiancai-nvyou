@@ -14,6 +14,7 @@ const prev = computed(() => chapters[index.value - 1])
 const next = computed(() => chapters[index.value + 1])
 const headings = ref<{ id: string; text: string; level: number }[]>([])
 const navOpen = ref(false)
+const mobileControlsOpen = ref(false)
 const { progress, savedPosition } = useReadingPosition(chapter.value.id, () => props.complete(chapter.value.id))
 
 function collectHeadings() {
@@ -56,6 +57,16 @@ watch(chapter, () => { props.setLastChapter(chapter.value.id); nextTick(collectH
       <ReadingTools :theme="theme" :font-scale="fontScale" @toggle-theme="toggleTheme" @change-font="changeFont" />
     </aside>
   </main>
+  <button type="button" class="mobile-reader-fab" :aria-expanded="mobileControlsOpen" aria-controls="mobile-reader-controls" title="阅读工具" @click="mobileControlsOpen = !mobileControlsOpen">☰</button>
+  <div id="mobile-reader-controls" class="mobile-reader-panel" :class="{ open: mobileControlsOpen }">
+    <nav class="mobile-chapter-nav" aria-label="快速切换章节">
+      <a v-if="prev" :href="prev.href" :aria-label="`上一章：${prev.title}`">← 上一章</a>
+      <span v-else aria-disabled="true">← 上一章</span>
+      <a v-if="next" :href="next.href" :aria-label="`下一章：${next.title}`">下一章 →</a>
+      <span v-else aria-disabled="true">下一章 →</span>
+    </nav>
+    <ReadingTools class="mobile-reading-tools" :theme="theme" :font-scale="fontScale" @toggle-theme="toggleTheme" @change-font="changeFont" />
+  </div>
   <nav class="quick-chapter-nav" aria-label="快速切换章节">
     <a v-if="prev" :href="prev.href" class="quick-chapter-button previous" :aria-label="`上一章：${prev.title}`">← 上一章</a>
     <span v-else class="quick-chapter-button previous disabled" aria-disabled="true">← 上一章</span>

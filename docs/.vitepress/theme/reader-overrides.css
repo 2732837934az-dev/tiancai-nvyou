@@ -152,6 +152,11 @@
   opacity: 0.55;
 }
 
+.mobile-reader-fab,
+.mobile-reader-panel {
+  display: none;
+}
+
 @media (max-width: 720px) {
   .reader-shell {
     display: block;
@@ -204,24 +209,107 @@
   }
 
   .reader-right .reading-tools {
-    position: fixed;
-    z-index: 20;
-    right: 16px;
-    bottom: 16px;
-    top: auto;
-    flex-direction: row;
-    box-shadow: 0 5px 20px #0002;
+    display: none;
   }
 
   .quick-chapter-nav {
-    right: 16px;
-    bottom: 74px;
+    display: none;
   }
 
-  .quick-chapter-button {
-    min-width: 78px;
-    min-height: 42px;
-    padding: 0 10px;
+  .mobile-reader-fab {
+    position: fixed;
+    z-index: 22;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper-raised);
+    box-shadow: 0 7px 22px #0003;
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  .mobile-reader-fab[aria-expanded='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .mobile-reader-panel {
+    position: fixed;
+    z-index: 21;
+    right: 16px;
+    bottom: 78px;
+    display: none;
+    width: min(228px, calc(100vw - 32px));
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    box-shadow: 0 10px 28px #0003;
+  }
+
+  .mobile-reader-panel.open {
+    display: block;
+  }
+
+  .mobile-chapter-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+    font-family: ui-sans-serif, system-ui, sans-serif;
     font-size: 12px;
+  }
+
+  .mobile-chapter-nav a,
+  .mobile-chapter-nav span {
+    min-height: 44px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .mobile-chapter-nav a + a,
+  .mobile-chapter-nav a + span,
+  .mobile-chapter-nav span + a,
+  .mobile-chapter-nav span + span {
+    border-left: 1px solid var(--line);
+  }
+
+  .mobile-chapter-nav a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .mobile-chapter-nav span {
+    color: var(--muted);
+    opacity: 0.55;
+  }
+
+  .mobile-reading-tools {
+    position: static;
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .mobile-reading-tools span {
+    width: 1px;
+    height: auto;
+  }
+
+  .mobile-reading-tools button {
+    flex: 1;
+    width: auto;
+    min-height: 44px;
   }
 }
