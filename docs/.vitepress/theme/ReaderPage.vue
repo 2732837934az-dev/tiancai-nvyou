@@ -56,4 +56,10 @@ watch(chapter, () => { props.setLastChapter(chapter.value.id); nextTick(collectH
       <ReadingTools :theme="theme" :font-scale="fontScale" @toggle-theme="toggleTheme" @change-font="changeFont" />
     </aside>
   </main>
+  <nav class="quick-chapter-nav" aria-label="快速切换章节">
+    <a v-if="prev" :href="prev.href" class="quick-chapter-button previous" :aria-label="`上一章：${prev.title}`">← 上一章</a>
+    <span v-else class="quick-chapter-button previous disabled" aria-disabled="true">← 上一章</span>
+    <a v-if="next" :href="next.href" class="quick-chapter-button next" :aria-label="`下一章：${next.title}`">下一章 →</a>
+    <span v-else class="quick-chapter-button next disabled" aria-disabled="true">下一章 →</span>
+  </nav>
 </template>
