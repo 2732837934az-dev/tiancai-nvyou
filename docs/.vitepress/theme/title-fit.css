@@ -1,0 +1,12 @@
+.reader-article {
+  container-type: inline-size;
+}
+
+.chapter-header h1 {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(14px, calc(100cqi / var(--reader-title-length)), 48px);
+  letter-spacing: 0;
+  text-overflow: clip;
+  white-space: nowrap;
+}

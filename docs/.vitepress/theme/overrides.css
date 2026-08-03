@@ -1,0 +1,7 @@
+.book-app {
+  color: var(--ink);
+}
+
+.reader-content p[id] {
+  scroll-margin-top: 88px;
+}

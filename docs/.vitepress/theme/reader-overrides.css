@@ -1,0 +1,173 @@
+.reader-shell {
+  max-width: 1400px;
+  grid-template-columns: minmax(190px, 230px) minmax(0, 700px) minmax(150px, 190px);
+  gap: clamp(32px, 5vw, 86px);
+}
+
+.reader-side {
+  min-width: 0;
+}
+
+.outline-button {
+  display: none;
+}
+
+.book-outline {
+  width: 100%;
+  max-height: calc(100vh - 180px);
+  overflow: auto;
+  padding-right: 8px;
+}
+
+.book-outline details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.book-outline summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.book-outline details a {
+  display: block;
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.book-outline details a:hover,
+.book-outline details a.active {
+  color: var(--accent);
+}
+
+.reader-right {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--muted);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+}
+
+.reader-toc {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.reader-toc p {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.reader-toc button {
+  display: block;
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  line-height: 1.5;
+}
+
+.reader-toc button:hover {
+  color: var(--accent);
+}
+
+.reader-toc .level-3 {
+  padding-left: 12px;
+}
+
+.resume-position {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.resume-position:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.reader-right .reading-tools {
+  position: static;
+  align-self: flex-start;
+}
+
+.chapter-summary small,
+.chapter-copy em {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .reader-shell {
+    display: block;
+    padding: 42px 24px 80px;
+  }
+
+  .reader-side {
+    position: relative;
+    top: auto;
+    margin-bottom: 35px;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .outline-button {
+    display: block;
+  }
+
+  .book-outline {
+    display: none;
+    position: absolute;
+    z-index: 5;
+    top: 34px;
+    left: 0;
+    width: min(340px, calc(100vw - 48px));
+    max-height: 62vh;
+    padding: 12px 15px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    box-shadow: 0 10px 20px #0002;
+  }
+
+  .book-outline.open {
+    display: block;
+  }
+
+  .reader-right {
+    position: static;
+    margin-top: 32px;
+    display: block;
+  }
+
+  .reader-toc {
+    margin-bottom: 24px;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .reader-right .reading-tools {
+    position: fixed;
+    z-index: 20;
+    right: 16px;
+    bottom: 16px;
+    top: auto;
+    flex-direction: row;
+    box-shadow: 0 5px 20px #0002;
+  }
+}
