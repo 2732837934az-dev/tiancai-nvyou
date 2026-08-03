@@ -3,4 +3,5 @@ docs/.vitepress/dist
 docs/.vitepress/cache
 output
 .playwright-cli
+.tools
 .DS_Store
